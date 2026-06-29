@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking — IELTS Band 7</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">🎓 IELTS Band 7 <span>— Xavier</span></a>
+  <div class="nav-links">
+    <a href="index.html">Dashboard</a>
+    <a href="listening.html">Listening</a>
+    <a href="writing.html">Writing</a>
+    <a href="speaking.html" class="active">Speaking</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>🎙️ Speaking Test</h1>
+  <p>Simulation complète · Part 1 + Part 2 + Part 3 · 11–14 minutes · Via claude.ai</p>
+</div>
+
+<div class="container">
+
+  <!-- TEST SELECTOR -->
+  <div class="test-selector" style="margin-bottom:1.5rem;">
+    <button class="test-btn active" onclick="showTest(1)" id="spk-btn-1">
+      <div class="test-num">Test 01 ✅ Passé</div>
+      <div class="test-name">Décisions de vie — Band 6.5</div>
+      <div class="test-meta">FC 7.0 · LR 6.5 · GRA 6.0 · Pron 6.5 · 29 juin 2026</div>
+    </button>
+    <button class="test-btn" onclick="showTest(2)" id="spk-btn-2">
+      <div class="test-num">Test 02</div>
+      <div class="test-name">Voyage & Lieux — Nouveau sujet</div>
+      <div class="test-meta">~13 juillet 2026</div>
+    </button>
+  </div>
+
+  <div id="speaking-test-1">
+    <!-- SCORES TEST 01 -->
+    <div class="card">
+      <div class="card-title">📊 Résultats Speaking Test 01 — 29 juin 2026</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1rem;">
+        <div style="text-align:center;padding:1rem;background:#E8F0FB;border-radius:8px;">
+          <div style="font-size:0.7rem;font-weight:700;color:#9BA5B4;margin-bottom:4px;">FC</div>
+          <div style="font-size:2rem;font-weight:800;color:#0C458A;">7.0</div>
+          <div style="font-size:0.7rem;color:#9BA5B4;">Fluency</div>
+        </div>
+        <div style="text-align:center;padding:1rem;background:#E8F0FB;border-radius:8px;">
+          <div style="font-size:0.7rem;font-weight:700;color:#9BA5B4;margin-bottom:4px;">LR</div>
+          <div style="font-size:2rem;font-weight:800;color:#0C458A;">6.5</div>
+          <div style="font-size:0.7rem;color:#9BA5B4;">Lexique</div>
+        </div>
+        <div style="text-align:center;padding:1rem;background:#FEF0E6;border-radius:8px;">
+          <div style="font-size:0.7rem;font-weight:700;color:#9BA5B4;margin-bottom:4px;">GRA</div>
+          <div style="font-size:2rem;font-weight:800;color:#D4600A;">6.0</div>
+          <div style="font-size:0.7rem;color:#9BA5B4;">Grammaire</div>
+        </div>
+        <div style="text-align:center;padding:1rem;background:#E8F0FB;border-radius:8px;">
+          <div style="font-size:0.7rem;font-weight:700;color:#9BA5B4;margin-bottom:4px;">Pron.</div>
+          <div style="font-size:2rem;font-weight:800;color:#7B2D8B;">6.5</div>
+          <div style="font-size:0.7rem;color:#9BA5B4;">Prononciation</div>
+        </div>
+      </div>
+
+      <div style="background:#FEF0E6;border-radius:8px;padding:1rem;font-size:0.85rem;color:#8B3A0A;margin-bottom:1rem;">
+        ⚠️ <strong>Point à corriger — GRA 6.0</strong> : confusion make/do · présent perfect vs past simple · accords pluriels · articles.
+        <br>Corriger la grammaire = GRA 7.0 = Band global <strong>6.75 → 7.0</strong>.
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:0.85rem;">
+        <div>
+          <strong style="color:#1A7A3C;">✅ Points forts</strong>
+          <ul style="padding-left:1.2rem;margin-top:0.5rem;color:#4A5568;line-height:1.7;">
+            <li>Excellente fluidité, peu d'hésitations</li>
+            <li>Vocabulaire varié (DeFi, blockchain, AI naturels)</li>
+            <li>Bonne spontanéité Part 2 et Part 3</li>
+            <li>Capacité à illustrer avec exemples personnels</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color:#C8102E;">⚠️ À corriger</strong>
+          <ul style="padding-left:1.2rem;margin-top:0.5rem;color:#4A5568;line-height:1.7;">
+            <li>"make a master degree" → <em>do</em></li>
+            <li>"make the turn of my life" → <em>turning point</em></li>
+            <li>"School need" → <em>Schools need</em></li>
+            <li>Present perfect vs past simple</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="speaking-test-2" style="display:none;">
+    <!-- TEST 02 BRIEFING -->
+    <div class="card">
+      <div class="card-title">📋 Test 02 — Sujet : Voyage & Exploration</div>
+
+      <div class="speaking-card">
+        <h3>Part 1 — Interview (4–5 min)</h3>
+        <p>L'examinateur posera des questions sur 3 thèmes parmi : Travel, Learning, Music, Daily Routine, Food. Réponds de façon naturelle, développée, avec des exemples.</p>
+      </div>
+
+      <div class="cue-card">
+        <h3>🃏 Part 2 — Cue Card (3–4 min)</h3>
+        <div class="topic">Describe a place you would like to visit in the future.</div>
+        <ul>
+          <li>Where this place is</li>
+          <li>Why you would like to go there</li>
+          <li>What you would do there</li>
+          <li><strong>And explain how you think visiting this place would affect you</strong></li>
+        </ul>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #E8D895;font-size:0.82rem;color:#8B6914;">
+          ⏱ 1 minute de préparation · 1–2 minutes de discours
+        </div>
+      </div>
+
+      <div class="speaking-card">
+        <h3>Part 3 — Discussion (4–5 min)</h3>
+        <ul>
+          <li>Do you think travelling abroad is important for young people's development?</li>
+          <li>Some people say that mass tourism is destroying the places it promotes. Do you agree?</li>
+          <li>How has social media changed the way people choose where to travel?</li>
+          <li>Do you think virtual reality will ever replace the experience of actually visiting a place?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAUNCH BUTTON (always visible) -->
+  <a href="https://claude.ai" target="_blank" class="claude-link">
+    <div class="cl-icon">🤖</div>
+    <div class="cl-text">
+      <div class="cl-title">Lancer le test sur claude.ai</div>
+      <div class="cl-sub">Colle le contenu du fichier Briefing_Speaking dans la conversation · Active le micro · Dis GO</div>
+    </div>
+    <div style="font-size:1.5rem;">→</div>
+  </a>
+
+  <!-- ERREURS GRAMMAIRE -->
+  <div class="card" style="margin-top:1.5rem;">
+    <div class="card-title">📚 Révision GRA — Erreurs récurrentes Speaking</div>
+    <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+      <thead>
+        <tr style="background:#E8F0FB;">
+          <th style="padding:8px 12px;text-align:left;color:#0C458A;">❌ Erreur</th>
+          <th style="padding:8px 12px;text-align:left;color:#1A7A3C;">✅ Correct</th>
+          <th style="padding:8px 12px;text-align:left;color:#4A5568;">Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #E2E6EC;">
+          <td style="padding:8px 12px;color:#C8102E;">"make a master degree"</td>
+          <td style="padding:8px 12px;color:#1A7A3C;">"do a master's degree"</td>
+          <td style="padding:8px 12px;color:#9BA5B4;">make / do</td>
+        </tr>
+        <tr style="border-bottom:1px solid #E2E6EC;background:#F9FAFB;">
+          <td style="padding:8px 12px;color:#C8102E;">"make the turn of my life"</td>
+          <td style="padding:8px 12px;color:#1A7A3C;">"it was a turning point in my life"</td>
+          <td style="padding:8px 12px;color:#9BA5B4;">Collocation</td>
+        </tr>
+        <tr style="border-bottom:1px solid #E2E6EC;">
+          <td style="padding:8px 12px;color:#C8102E;">"School need to..."</td>
+          <td style="padding:8px 12px;color:#1A7A3C;">"Schools need to..."</td>
+          <td style="padding:8px 12px;color:#9BA5B4;">Accord pluriel</td>
+        </tr>
+        <tr style="border-bottom:1px solid #E2E6EC;background:#F9FAFB;">
+          <td style="padding:8px 12px;color:#C8102E;">"I have started in 2014"</td>
+          <td style="padding:8px 12px;color:#1A7A3C;">"I started in 2014"</td>
+          <td style="padding:8px 12px;color:#9BA5B4;">Past simple (date précise)</td>
+        </tr>
+        <tr style="border-bottom:1px solid #E2E6EC;">
+          <td style="padding:8px 12px;color:#C8102E;">"Since many years"</td>
+          <td style="padding:8px 12px;color:#1A7A3C;">"For many years"</td>
+          <td style="padding:8px 12px;color:#9BA5B4;">Since vs For</td>
+        </tr>
+        <tr style="background:#F9FAFB;">
+          <td style="padding:8px 12px;color:#C8102E;">"I am agree"</td>
+          <td style="padding:8px 12px;color:#1A7A3C;">"I agree"</td>
+          <td style="padding:8px 12px;color:#9BA5B4;">Verbe d'état</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+function showTest(n) {
+  document.getElementById('speaking-test-1').style.display = n===1 ? 'block' : 'none';
+  document.getElementById('speaking-test-2').style.display = n===2 ? 'block' : 'none';
+  document.getElementById('spk-btn-1').classList.toggle('active', n===1);
+  document.getElementById('spk-btn-2').classList.toggle('active', n===2);
+}
+</script>
+</body>
+</html>

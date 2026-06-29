@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listening — IELTS Band 7</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">🎓 IELTS Band 7 <span>— Xavier</span></a>
+  <div class="nav-links">
+    <a href="index.html">Dashboard</a>
+    <a href="listening.html" class="active">Listening</a>
+    <a href="writing.html">Writing</a>
+    <a href="speaking.html">Speaking</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>🎧 Listening Test</h1>
+  <p>40 questions · 4 sections · ~30 minutes · Correction automatique</p>
+</div>
+
+<div class="container">
+
+  <!-- TEST SELECTOR -->
+  <div class="test-selector">
+    <button class="test-btn active" onclick="selectTest('test01')">
+      <div class="test-num">Test 01</div>
+      <div class="test-name">Hôtel · Musée · Agriculture · Cognitive Load</div>
+      <div class="test-meta" id="meta-test01">Non passé</div>
+    </button>
+    <button class="test-btn" onclick="selectTest('test02')">
+      <div class="test-num">Test 02</div>
+      <div class="test-name">Fitness · Sciences · Climat · Behavioural Econ.</div>
+      <div class="test-meta" id="meta-test02">Non passé</div>
+    </button>
+  </div>
+
+  <!-- INSTRUCTIONS -->
+  <div class="card" id="instructions-card">
+    <div class="card-title">📋 Consignes</div>
+    <p style="font-size:0.9rem;color:#4A5568;line-height:1.7;">
+      <strong>1.</strong> Clique sur <strong>▶ Section 1</strong> pour lancer l'audio.<br>
+      <strong>2.</strong> Réponds aux questions pendant l'écoute.<br>
+      <strong>3.</strong> Lorsque l'audio d'une section est terminé, passe à la suivante.<br>
+      <strong>4.</strong> À la fin des 4 sections, clique sur <strong>Soumettre & corriger</strong>.<br>
+      <br>
+      <em>⚠️ En conditions réelles : une seule écoute, pas de pause. Entraîne-toi à respecter cette règle !</em>
+    </p>
+    <div style="margin-top:1rem;">
+      <button class="btn btn-primary" onclick="startTest()">▶ Commencer le test</button>
+    </div>
+  </div>
+
+  <!-- TEST ZONE (hidden until start) -->
+  <div id="test-zone" style="display:none;">
+
+    <!-- AUDIO PLAYER -->
+    <div class="audio-section">
+      <div class="audio-section-title">Section en cours</div>
+      <div class="audio-section-name" id="section-name">Section 1</div>
+      <div class="section-tabs" id="section-tabs"></div>
+      <div class="player-controls">
+        <button class="play-btn" onclick="togglePlay()" id="play-btn">▶</button>
+        <div class="progress-wrap">
+          <div class="progress-bar" onclick="seekAudio(event)" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="time-display" id="time-display">0:00 / 0:00</div>
+        </div>
+      </div>
+      <audio id="audio-player" preload="none"></audio>
+    </div>
+
+    <!-- QUESTIONS (rendered dynamically) -->
+    <div id="questions-container"></div>
+
+    <!-- SUBMIT -->
+    <div class="submit-section" id="submit-section" style="display:none;">
+      <button class="btn btn-primary" onclick="submitTest()" style="font-size:1rem;padding:14px 36px;">
+        ✅ Soumettre & corriger (40 questions)
+      </button>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results-card" id="results-card">
+      <div style="font-size:1rem;opacity:0.8;margin-bottom:0.5rem;">Score final</div>
+      <div class="results-score" id="results-score">—</div>
+      <div class="results-band" id="results-band">Band —</div>
+      <div class="results-sub" id="results-sub"></div>
+      <div class="section-results" id="section-results"></div>
+      <div style="margin-top:1.5rem;">
+        <button class="btn btn-outline" onclick="showAnswers()" style="color:white;border-color:rgba(255,255,255,0.5);">
+          Voir toutes les corrections
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="notif" id="notif">
+  <div class="notif-title" id="notif-title"></div>
+  <div class="notif-body" id="notif-body"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+let currentTest = TEST01;
+let currentSection = 0;
+let audio = document.getElementById('audio-player');
+let sectionScores = [0,0,0,0];
+let submitted = false;
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+function init() {
+  const scores = getAllScores();
+  ['test01','test02'].forEach(id => {
+    const s = scores[id];
+    if (s) {
+      document.getElementById('meta-'+id).textContent = `Dernier : ${s.total}/40 — Band ${s.band} (${s.date})`;
+    }
+  });
+}
+
+function selectTest(id) {
+  currentTest = TESTS[id];
+  document.querySelectorAll('.test-btn').forEach((b,i) => {
+    b.classList.toggle('active', (i===0 && id==='test01') || (i===1 && id==='test02'));
+  });
+  document.getElementById('instructions-card').style.display = 'block';
+  document.getElementById('test-zone').style.display = 'none';
+  submitted = false;
+}
+
+function startTest() {
+  document.getElementById('instructions-card').style.display = 'none';
+  document.getElementById('test-zone').style.display = 'block';
+  currentSection = 0;
+  submitted = false;
+  sectionScores = [0,0,0,0];
+  buildTabs();
+  renderSection(0);
+  notify('Test démarré', 'Section 1 prête. Lance l\'audio et réponds aux questions.');
+}
+
+// ── TABS ──────────────────────────────────────────────────────────────────────
+function buildTabs() {
+  const wrap = document.getElementById('section-tabs');
+  wrap.innerHTML = '';
+  currentTest.sections.forEach((sec, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'section-tab' + (i===0 ? ' active' : '');
+    btn.textContent = `Section ${sec.number}`;
+    btn.onclick = () => switchSection(i);
+    btn.id = `tab-${i}`;
+    wrap.appendChild(btn);
+  });
+}
+
+function switchSection(i) {
+  audio.pause();
+  document.getElementById('play-btn').textContent = '▶';
+  currentSection = i;
+  renderSection(i);
+  document.querySelectorAll('.section-tab').forEach((t,j) => t.classList.toggle('active', j===i));
+  document.getElementById('section-name').textContent = `Section ${currentTest.sections[i].number} — ${currentTest.sections[i].title}`;
+}
+
+// ── AUDIO ─────────────────────────────────────────────────────────────────────
+function togglePlay() {
+  const sec = currentTest.sections[currentSection];
+  if (audio.src !== location.href.replace(/\/[^\/]*$/, '/') + sec.audio) {
+    audio.src = sec.audio;
+  }
+  if (audio.paused) {
+    audio.play();
+    document.getElementById('play-btn').textContent = '⏸';
+  } else {
+    audio.pause();
+    document.getElementById('play-btn').textContent = '▶';
+  }
+}
+
+audio.addEventListener('timeupdate', () => {
+  if (audio.duration) {
+    const pct = (audio.currentTime / audio.duration) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('time-display').textContent =
+      fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+  }
+});
+
+audio.addEventListener('ended', () => {
+  document.getElementById('play-btn').textContent = '▶';
+  document.getElementById(`tab-${currentSection}`).classList.add('done');
+  const allDone = currentTest.sections.every((_, i) =>
+    document.getElementById(`tab-${i}`)?.classList.contains('done'));
+  if (allDone) {
+    document.getElementById('submit-section').style.display = 'block';
+    notify('Toutes les sections écoutées', 'Tu peux maintenant soumettre tes réponses.');
+  } else if (currentSection < currentTest.sections.length - 1) {
+    notify(`Section ${currentSection+1} terminée`, `Lance la Section ${currentSection+2}.`);
+  }
+});
+
+function seekAudio(e) {
+  if (!audio.duration) return;
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  audio.currentTime = pct * audio.duration;
+}
+
+function fmt(s) {
+  const m = Math.floor(s/60), sec = Math.floor(s%60);
+  return `${m}:${sec.toString().padStart(2,'0')}`;
+}
+
+// ── RENDER QUESTIONS ──────────────────────────────────────────────────────────
+function renderSection(i) {
+  const sec = currentTest.sections[i];
+  document.getElementById('section-name').textContent = `Section ${sec.number} — ${sec.title}`;
+  const container = document.getElementById('questions-container');
+
+  // Show only this section's block, create if needed
+  document.querySelectorAll('.section-block').forEach(b => b.classList.remove('active'));
+  let block = document.getElementById('sec-block-'+i);
+  if (!block) {
+    block = document.createElement('div');
+    block.className = 'section-block active';
+    block.id = 'sec-block-'+i;
+    block.innerHTML = buildSectionHTML(sec);
+    container.appendChild(block);
+  } else {
+    block.classList.add('active');
+  }
+}
+
+function buildSectionHTML(sec) {
+  if (sec.type === 'form') return buildFormGroup(sec, sec.questions);
+  if (sec.type === 'mixed') return sec.groups.map(g => {
+    if (g.type === 'form') return buildFormGroup(g, g.questions);
+    if (g.type === 'mc')   return buildMCGroup(g);
+    if (g.type === 'matching') return buildMatchingGroup(g);
+    return '';
+  }).join('');
+  return '';
+}
+
+function buildFormGroup(group, questions) {
+  const rows = questions.map(q => `
+    <div class="form-line">
+      <span class="q-num">${q.n}</span>
+      <label>${q.label}</label>
+      <input class="q-input" type="text" id="q${q.n}" placeholder="Réponse..." autocomplete="off">
+    </div>`).join('');
+  return `<div class="question-group">
+    ${group.instructions ? `<div class="group-instructions">${group.instructions}</div>` : ''}
+    <div class="form-title">${group.formTitle || ''}</div>
+    ${rows}
+  </div>`;
+}
+
+function buildMCGroup(group) {
+  const questions = group.questions.map(q => `
+    <div class="mc-question">
+      <div class="mc-text"><span class="q-num">${q.n}</span>${q.text}</div>
+      <div class="mc-options">
+        ${q.options.map((opt, i) => `
+          <label class="mc-option" id="mc-opt-${q.n}-${i}">
+            <input type="radio" name="q${q.n}" value="${i}"> ${String.fromCharCode(65+i)}. ${opt}
+          </label>`).join('')}
+      </div>
+    </div>`).join('');
+  return `<div class="question-group">
+    <div class="group-instructions">${group.instructions}</div>
+    ${questions}
+  </div>`;
+}
+
+function buildMatchingGroup(group) {
+  const rows = group.questions.map(q => `
+    <div class="matching-row">
+      <span class="q-num">${q.n}</span>
+      <div class="matching-label">${q.text}</div>
+      <select class="matching-select" id="q${q.n}">
+        <option value="">— Choisir —</option>
+        ${group.options.map((o,i) => `<option value="${String.fromCharCode(65+i)}">${o}</option>`).join('')}
+      </select>
+    </div>`).join('');
+  return `<div class="question-group">
+    <div class="group-instructions">${group.instructions}</div>
+    <div class="matching-group">${rows}</div>
+  </div>`;
+}
+
+// ── SCORING ───────────────────────────────────────────────────────────────────
+function submitTest() {
+  if (submitted) return;
+  submitted = true;
+
+  let total = 0;
+  sectionScores = [0,0,0,0];
+
+  currentTest.sections.forEach((sec, si) => {
+    let secScore = 0;
+    const allQ = getQuestions(sec);
+    allQ.forEach(q => {
+      const correct = checkAnswer(q);
+      if (correct) { total++; secScore++; }
+      markQuestion(q, correct);
+    });
+    sectionScores[si] = secScore;
+  });
+
+  const band = getBand(total);
+  saveScore(currentTest.id, sectionScores, total);
+  showResults(total, band);
+}
+
+function getQuestions(sec) {
+  if (sec.type === 'form') return sec.questions;
+  if (sec.type === 'mixed') return sec.groups.flatMap(g => g.questions);
+  return [];
+}
+
+function checkAnswer(q) {
+  const el = document.getElementById('q'+q.n);
+  if (!el) return false;
+  const val = (el.tagName === 'SELECT' ? el.value : el.value).trim().toUpperCase();
+  const correct = q.answer.toUpperCase();
+  const alts = (q.alt || []).map(a => a.toUpperCase());
+  return val === correct || alts.includes(val);
+}
+
+function markQuestion(q, correct) {
+  const el = document.getElementById('q'+q.n);
+  if (!el) return;
+  if (el.tagName === 'INPUT') {
+    el.classList.add(correct ? 'correct' : 'incorrect');
+    if (!correct) {
+      el.title = `✓ ${q.answer}`;
+      el.style.setProperty('--correct', `"✓ ${q.answer}"`);
+    }
+  }
+  // For MC: mark options
+  if (el.tagName === 'SELECT') {
+    el.classList.add(correct ? 'correct' : 'incorrect');
+  }
+}
+
+function showResults(total, band) {
+  const card = document.getElementById('results-card');
+  card.classList.add('show');
+  document.getElementById('results-score').textContent = `${total}/40`;
+  document.getElementById('results-band').textContent = `Band ${band}`;
+  const gap = 30 - total;
+  document.getElementById('results-sub').textContent =
+    total >= 30 ? '🎉 Objectif Band 7.0 atteint !' : `Il manque ${gap} réponse(s) pour atteindre Band 7.0`;
+
+  const secWrap = document.getElementById('section-results');
+  secWrap.innerHTML = currentTest.sections.map((s,i) => `
+    <div class="sec-result">
+      <div class="sec-name">Section ${s.number}</div>
+      <div class="sec-score">${sectionScores[i]}/10</div>
+    </div>`).join('');
+
+  document.getElementById('submit-section').style.display = 'none';
+  card.scrollIntoView({ behavior: 'smooth' });
+
+  // Update meta
+  const sc = getAllScores()[currentTest.id];
+  const metaEl = document.getElementById('meta-'+currentTest.id);
+  if (metaEl && sc) metaEl.textContent = `Dernier : ${sc.total}/40 — Band ${sc.band} (${sc.date})`;
+}
+
+function showAnswers() {
+  notify('Corrections affichées', 'Les réponses correctes sont surlignées en vert sur chaque question.');
+}
+
+// ── NOTIF ─────────────────────────────────────────────────────────────────────
+function notify(title, body) {
+  const n = document.getElementById('notif');
+  document.getElementById('notif-title').textContent = title;
+  document.getElementById('notif-body').textContent = body;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 4000);
+}
+
+init();
+</script>
+</body>
+</html>

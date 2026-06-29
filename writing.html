@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writing — IELTS Band 7</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">🎓 IELTS Band 7 <span>— Xavier</span></a>
+  <div class="nav-links">
+    <a href="index.html">Dashboard</a>
+    <a href="listening.html">Listening</a>
+    <a href="writing.html" class="active">Writing</a>
+    <a href="speaking.html">Speaking</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>✍️ Writing Test</h1>
+  <p>Task 1 (20 min) + Task 2 (40 min) · Total : 60 minutes</p>
+</div>
+
+<div class="container">
+
+  <!-- TEST SELECTOR -->
+  <div class="test-selector">
+    <button class="test-btn active" onclick="selectWritingTest(1)" id="wbtn-1">
+      <div class="test-num">Test 01</div>
+      <div class="test-name">Graphique ligne — Énergies renouvelables</div>
+      <div class="test-meta">Essay : connaissance académique vs formation pratique</div>
+    </button>
+    <button class="test-btn" onclick="selectWritingTest(2)" id="wbtn-2">
+      <div class="test-num">Test 02</div>
+      <div class="test-name">Bar chart — Loisirs par tranche d'âge</div>
+      <div class="test-meta">Essay : inégalités et fiscalité des riches</div>
+    </button>
+  </div>
+
+  <!-- INSTRUCTIONS -->
+  <div class="card" id="writing-instructions">
+    <div class="card-title">📋 Consignes</div>
+    <p style="font-size:0.9rem;color:#4A5568;line-height:1.7;">
+      <strong>Timing :</strong> 20 minutes pour Task 1 · 40 minutes pour Task 2 (ne pas les intervertir).<br>
+      <strong>Task 1 :</strong> Minimum 150 mots. Décrire le graphique — pas d'opinion, pas de calculs inventés.<br>
+      <strong>Task 2 :</strong> Minimum 250 mots. Développer chaque point de vue avec exemples.<br>
+      <strong>Correction :</strong> à la fin, compare avec la réponse modèle Band 7.
+    </p>
+    <div style="margin-top:1rem;display:flex;gap:1rem;align-items:center;">
+      <button class="btn btn-primary" onclick="startWritingTest()">▶ Commencer (60 min)</button>
+      <span style="font-size:0.85rem;color:#9BA5B4;">Le chronomètre se lance automatiquement</span>
+    </div>
+  </div>
+
+  <!-- TEST ZONE -->
+  <div id="writing-test-zone" style="display:none;">
+
+    <!-- TIMER GLOBAL -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+      <div>
+        <div style="font-size:0.8rem;color:#9BA5B4;margin-bottom:4px;">Temps restant (total)</div>
+        <div class="timer-display" id="global-timer">60:00</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:0.8rem;color:#9BA5B4;margin-bottom:4px;">Recommandation</div>
+        <div style="font-size:0.9rem;font-weight:700;color:#4A5568;" id="phase-hint">📝 Task 1 — 20 min</div>
+      </div>
+    </div>
+
+    <!-- TASK 1 -->
+    <div class="card" id="task1-card">
+      <div class="card-title">📊 Writing Task 1 — 20 minutes recommandées</div>
+
+      <div class="task-instruction">
+        <strong>You should spend about 20 minutes on this task.</strong><br><br>
+        <span id="task1-instruction"></span><br><br>
+        <strong>Write at least 150 words.</strong>
+      </div>
+
+      <div style="text-align:center;margin:1.25rem 0;">
+        <img id="task1-graph" src="" alt="Graph Task 1" style="max-width:100%;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+      </div>
+
+      <textarea class="answer-area" id="task1-answer" placeholder="Write your Task 1 answer here..." oninput="updateWordCount('task1-answer','wc1','150')"></textarea>
+      <div class="word-count" id="wc1">0 mots (minimum : 150)</div>
+
+      <div style="margin-top:1rem;">
+        <button class="btn btn-outline" onclick="toggleSample('sample1')" style="font-size:0.85rem;">
+          👁 Voir réponse modèle Band 7
+        </button>
+      </div>
+      <div class="sample-answer" id="sample1">
+        <strong style="display:block;margin-bottom:0.5rem;color:#0C458A;">Réponse modèle — Band 7</strong>
+        <div id="sample1-text"></div>
+      </div>
+    </div>
+
+    <!-- TASK 2 -->
+    <div class="card" id="task2-card">
+      <div class="card-title">📝 Writing Task 2 — 40 minutes recommandées</div>
+
+      <div class="task-instruction">
+        <strong>You should spend about 40 minutes on this task.</strong><br><br>
+        <span id="task2-instruction"></span><br><br>
+        <strong>Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.</strong>
+      </div>
+
+      <textarea class="answer-area" id="task2-answer" placeholder="Write your Task 2 answer here..." oninput="updateWordCount('task2-answer','wc2','250')" style="min-height:320px;"></textarea>
+      <div class="word-count" id="wc2">0 mots (minimum : 250)</div>
+
+      <div style="margin-top:1rem;">
+        <button class="btn btn-outline" onclick="toggleSample('sample2')" style="font-size:0.85rem;">
+          👁 Voir réponse modèle Band 7
+        </button>
+      </div>
+      <div class="sample-answer" id="sample2">
+        <strong style="display:block;margin-bottom:0.5rem;color:#0C458A;">Réponse modèle — Band 7</strong>
+        <div id="sample2-text"></div>
+      </div>
+    </div>
+
+    <!-- CRITERIA REMINDER -->
+    <div class="card">
+      <div class="card-title">📐 Critères de notation IELTS Writing</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div>
+          <strong style="font-size:0.85rem;color:#0C458A;">Task 1</strong>
+          <ul style="margin-top:0.5rem;padding-left:1.2rem;font-size:0.85rem;color:#4A5568;line-height:1.7;">
+            <li><b>TA</b> — Task Achievement : overview + données principales</li>
+            <li><b>CC</b> — Cohérence : progression logique des paragraphes</li>
+            <li><b>LR</b> — Lexique : vocabulaire précis des graphiques</li>
+            <li><b>GRA</b> — Grammaire : variété + précision</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="font-size:0.85rem;color:#0C458A;">Task 2</strong>
+          <ul style="margin-top:0.5rem;padding-left:1.2rem;font-size:0.85rem;color:#4A5568;line-height:1.7;">
+            <li><b>TR</b> — Task Response : les 2 points de vue + opinion</li>
+            <li><b>CC</b> — Cohérence : structure 5 paragraphes</li>
+            <li><b>LR</b> — Lexique : éviter les répétitions</li>
+            <li><b>GRA</b> — Grammaire : variété des structures</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:1rem;background:#FEF0E6;border-radius:8px;padding:0.75rem 1rem;font-size:0.85rem;color:#8B3A0A;">
+        ⚖️ <strong>Pondération :</strong> Task 2 compte double. Band final = (T1 + T2×2) ÷ 3
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="notif" id="notif">
+  <div class="notif-title" id="notif-title"></div>
+  <div class="notif-body" id="notif-body"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+const WRITING_DATA = {
+  1: {
+    task1_instruction: "The graph below shows the percentage of electricity generated from renewable sources in three European countries between 2000 and 2020.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    task1_graph: "img/graphs/writing_test01_graph.png",
+    task1_sample: `The line graph illustrates the proportion of electricity produced from renewable energy in the United Kingdom, Germany and France over a twenty-year period from 2000 to 2020.<br><br>Overall, both the UK and Germany experienced dramatic increases in renewable electricity generation, while France showed only modest growth despite starting from a considerably higher base.<br><br>In 2000, France led with 15% of its electricity coming from renewables, compared to just 6% in Germany and 3% in the UK. However, France's share remained relatively stable throughout the period, rising only marginally to 22% by 2020.<br><br>Germany and the UK, by contrast, underwent substantial transformations. Germany grew steadily from 6% in 2000 to 17% in 2010, before accelerating sharply to reach 46% in 2020 — the highest figure among the three nations. The UK followed a similar trajectory, climbing from 3% to 40% over the same period, with particularly rapid growth between 2010 and 2020.<br><br>By the end of the period, Germany and the UK had overtaken France considerably, reversing the rankings seen at the start.`,
+    task2_instruction: "Some people believe that universities should focus on providing students with academic knowledge and theoretical understanding. Others think that universities should prepare students for the world of work by providing more practical training.<br><br>Discuss both views and give your own opinion.",
+    task2_sample: `The role of higher education has long been debated, with some arguing that universities should remain centres of pure academic inquiry, while others contend that they must evolve to meet the practical demands of the modern labour market. Both perspectives have merit, though I believe a balanced integration of the two is the most effective approach.<br><br>Those who favour a theoretical focus argue that universities exist precisely to develop critical thinking, intellectual depth, and the ability to engage with complex ideas. A student of philosophy or pure mathematics, for instance, acquires modes of reasoning that are transferable across many professions, even if the subject matter is not directly vocational. Furthermore, foundational research — which underpins medical breakthroughs, engineering advances and economic theory — depends on academics who are not constrained by immediate commercial pressures.<br><br>On the other hand, proponents of practical training point out that many graduates struggle to transition into employment because their education has not equipped them with the specific skills employers require. Several countries, notably Germany and Switzerland, have successfully combined academic rigour with vocational apprenticeships, producing graduates who are both intellectually capable and immediately productive.<br><br>In my view, the dichotomy between theory and practice is largely false. The most effective university programmes integrate both dimensions: theoretical frameworks provide depth and adaptability, while practical components ensure graduates can apply their knowledge confidently from day one.<br><br>In conclusion, while both approaches offer real benefits, the most valuable higher education combines strong theoretical foundations with meaningful practical experience.`
+  },
+  2: {
+    task1_instruction: "The chart below shows the average number of hours per week that people in three age groups spent on four leisure activities in 2024.<br><br>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    task1_graph: "img/graphs/writing_test02_graph.png",
+    task1_sample: `The bar chart compares the average number of hours per week that people in three age groups — 18–30, 31–50, and 51 and over — devoted to four leisure activities in 2024.<br><br>Overall, social media dominated the leisure time of younger people, while older groups spent considerably more time watching television and streaming content. Reading books showed a clear inverse relationship with age, while exercise remained relatively stable across all groups.<br><br>The most striking contrast concerns social media: 18–30 year-olds spent an average of 14 hours per week on it, compared with just 8 hours for the 31–50 group and only 3 hours for those aged 51 and above. By contrast, TV and streaming followed the opposite pattern, rising from 9 hours among the youngest group to 15 hours for the oldest.<br><br>Reading books also increased with age, from just 2 hours weekly for 18–30 year-olds to 7 hours for the 51+ group. Exercise was the most consistent activity, with all three groups spending between 4 and 6 hours per week, peaking at 6 hours for the 31–50 age group.<br><br>In summary, digital screen time shifts from social media to television as age increases, while reading books becomes progressively more popular.`,
+    task2_instruction: "In many countries, the gap between rich and poor is growing. Some people believe that governments should introduce higher taxes on the wealthy to reduce inequality. Others argue that this approach is counterproductive and that economic growth benefits everyone.<br><br>Discuss both views and give your own opinion.",
+    task2_sample: `Rising economic inequality has become one of the defining challenges of our era, and the debate over how governments should respond is both politically charged and economically complex. While some advocate for higher taxes on the wealthy as a corrective mechanism, others warn that such policies may suppress the investment and growth that ultimately benefit all citizens. I believe a balanced approach, combining progressive taxation with targeted spending, offers the most effective solution.<br><br>Those who support higher taxes on the wealthy argue that extreme inequality is socially destabilising and morally unjustifiable. When a small proportion of the population controls a disproportionate share of national wealth, public services deteriorate and social mobility declines. Proponents of wealth redistribution point to Scandinavian countries such as Denmark and Sweden, where relatively high tax rates coexist with strong economic performance and low inequality.<br><br>On the other hand, critics of higher taxation argue that it discourages entrepreneurship and investment. If high earners face punitive tax rates, they may relocate to lower-tax jurisdictions, reducing the overall tax base. Some economists also contend that economic growth — stimulated by lower taxes — generates jobs and raises living standards across all income groups.<br><br>In my view, neither extreme is convincing. The most effective approach combines moderately progressive taxation with investment in public goods — education, healthcare, and infrastructure — that enable lower-income groups to improve their economic position over time.<br><br>In conclusion, the solution to inequality is not simply a question of raising or lowering taxes, but of designing a tax-and-spend system that supports growth while ensuring that the benefits are broadly shared.`
+  }
+};
+
+let currentWritingTest = 1;
+let globalInterval = null;
+let totalSeconds = 3600;
+
+function selectWritingTest(n) {
+  currentWritingTest = n;
+  document.getElementById('wbtn-1').classList.toggle('active', n===1);
+  document.getElementById('wbtn-2').classList.toggle('active', n===2);
+}
+
+function startWritingTest() {
+  const d = WRITING_DATA[currentWritingTest];
+  document.getElementById('writing-instructions').style.display = 'none';
+  document.getElementById('writing-test-zone').style.display = 'block';
+
+  document.getElementById('task1-instruction').innerHTML = d.task1_instruction;
+  document.getElementById('task1-graph').src = d.task1_graph;
+  document.getElementById('sample1-text').innerHTML = d.task1_sample;
+  document.getElementById('task2-instruction').innerHTML = d.task2_instruction;
+  document.getElementById('sample2-text').innerHTML = d.task2_sample;
+
+  totalSeconds = 3600;
+  startTimer();
+  notify('Test Writing démarré', 'Tu as 60 minutes. Commence par Task 1 (20 min).');
+}
+
+function startTimer() {
+  if (globalInterval) clearInterval(globalInterval);
+  globalInterval = setInterval(() => {
+    totalSeconds--;
+    const m = Math.floor(totalSeconds / 60);
+    const s = totalSeconds % 60;
+    const display = document.getElementById('global-timer');
+    display.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+    display.className = 'timer-display' + (totalSeconds < 300 ? ' danger' : totalSeconds < 600 ? ' warning' : '');
+
+    const hint = document.getElementById('phase-hint');
+    if (totalSeconds > 2400) hint.textContent = '📊 Task 1 — ' + Math.ceil(totalSeconds/60 - 40) + ' min restantes';
+    else if (totalSeconds > 0) hint.textContent = '📝 Task 2 — ' + Math.ceil(totalSeconds/60) + ' min restantes';
+    else { clearInterval(globalInterval); notify('⏰ Temps écoulé !', 'Pose le stylo. Compare avec le modèle Band 7.'); }
+
+    if (totalSeconds === 2400) notify('20 minutes écoulées', 'Passe à Task 2 maintenant !');
+    if (totalSeconds === 300)  notify('⚠️ 5 minutes restantes', 'Soigne ta conclusion.');
+  }, 1000);
+}
+
+function updateWordCount(areaId, countId, min) {
+  const text = document.getElementById(areaId).value.trim();
+  const count = text ? text.split(/\s+/).length : 0;
+  const el = document.getElementById(countId);
+  const minN = parseInt(min);
+  el.textContent = `${count} mots (minimum : ${min})`;
+  el.className = 'word-count' + (count >= minN ? ' ok' : count > minN*0.8 ? ' warn' : '');
+}
+
+function toggleSample(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+function notify(title, body) {
+  const n = document.getElementById('notif');
+  document.getElementById('notif-title').textContent = title;
+  document.getElementById('notif-body').textContent = body;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 5000);
+}
+</script>
+</body>
+</html>

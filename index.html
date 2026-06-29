@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Band 7 — Xavier</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.hero {
+  background: linear-gradient(135deg, #083170 0%, #0C458A 60%, #1560BD 100%);
+  color: white;
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+}
+.hero h1 { font-size: 2.4rem; margin-bottom: 0.5rem; }
+.hero p { opacity: 0.8; font-size: 1.05rem; max-width: 480px; margin: 0 auto 2rem; }
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+.hero-stat .val { font-size: 2rem; font-weight: 800; }
+.hero-stat .lbl { font-size: 0.8rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.tests-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.test-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(12,69,138,0.10);
+  padding: 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+.test-card:hover { border-color: #0C458A; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(12,69,138,0.15); }
+.test-card-icon { font-size: 2rem; }
+.test-card-name { font-weight: 800; font-size: 1.05rem; color: #0C458A; }
+.test-card-desc { font-size: 0.85rem; color: #9BA5B4; }
+.test-card-meta { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.test-card-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0C458A;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress-section { margin-bottom: 2rem; }
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.progress-label { width: 80px; font-size: 0.85rem; font-weight: 700; color: #4A5568; }
+.progress-track { flex: 1; background: #E2E6EC; border-radius: 4px; height: 10px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+.progress-score { width: 80px; text-align: right; font-size: 0.9rem; font-weight: 700; }
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.tip-card {
+  background: #F4F6F9;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+.tip-card .tip-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.tip-card .tip-title { font-weight: 700; font-size: 0.9rem; color: #0C458A; margin-bottom: 0.25rem; }
+.tip-card .tip-text { font-size: 0.82rem; color: #4A5568; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">🎓 IELTS Band 7 <span>— Xavier</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Dashboard</a>
+    <a href="listening.html">Listening</a>
+    <a href="writing.html">Writing</a>
+    <a href="speaking.html">Speaking</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>IELTS Band 7 — Objectif Genève</h1>
+  <p>Suivi de progression · Tests originaux · Correction automatique</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="val" id="hero-band">6.5</div><div class="lbl">Band actuel</div></div>
+    <div class="hero-stat"><div class="val">7.0</div><div class="lbl">Objectif</div></div>
+    <div class="hero-stat"><div class="val" id="hero-tests">0</div><div class="lbl">Tests passés</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SCORES -->
+  <div class="scores-grid" style="margin-top:2rem;">
+    <div class="score-card listening">
+      <div class="score-label">Listening</div>
+      <div class="score-value">6.5</div>
+      <div class="score-sub">28/40 · 29 juin</div>
+    </div>
+    <div class="score-card reading">
+      <div class="score-label">Reading</div>
+      <div class="score-value">7.0</div>
+      <div class="score-sub">32/40 · 28 juin</div>
+    </div>
+    <div class="score-card writing">
+      <div class="score-label">Writing</div>
+      <div class="score-value">5.0</div>
+      <div class="score-sub">22 min* · 29 juin</div>
+    </div>
+    <div class="score-card speaking">
+      <div class="score-label">Speaking</div>
+      <div class="score-value">6.5</div>
+      <div class="score-sub">Simulé · 29 juin</div>
+    </div>
+  </div>
+
+  <div class="overall-band">
+    <div><div class="label">Band global estimé</div><div style="font-size:0.8rem;opacity:0.6;">(L+R+W+S) ÷ 4 = 6.25 → 6.5</div></div>
+    <div class="value">6.5</div>
+    <div class="target">Cible : 7.0 · Sept 2026</div>
+  </div>
+
+  <!-- PROGRESSION -->
+  <div class="card">
+    <div class="card-title">📈 Progression vers Band 7.0</div>
+    <div class="progress-section">
+      <div class="progress-row">
+        <div class="progress-label">Listening</div>
+        <div class="progress-track"><div class="progress-fill" style="width:65%;background:#0C458A;"></div></div>
+        <div class="progress-score" style="color:#0C458A;">6.5 / 9.0</div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label">Reading</div>
+        <div class="progress-track"><div class="progress-fill" style="width:78%;background:#1A7A3C;"></div></div>
+        <div class="progress-score" style="color:#1A7A3C;">7.0 / 9.0</div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label">Writing</div>
+        <div class="progress-track"><div class="progress-fill" style="width:56%;background:#D4600A;"></div></div>
+        <div class="progress-score" style="color:#D4600A;">5.0 / 9.0</div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label">Speaking</div>
+        <div class="progress-track"><div class="progress-fill" style="width:72%;background:#7B2D8B;"></div></div>
+        <div class="progress-score" style="color:#7B2D8B;">6.5 / 9.0</div>
+      </div>
+    </div>
+    <div style="font-size:0.8rem;color:#9BA5B4;text-align:right;">
+      Ligne de cible : Band 7.0 = 78% · <strong style="color:#D4600A;">Priorité : Writing (+2 bands)</strong>
+    </div>
+  </div>
+
+  <!-- TESTS -->
+  <div class="card-title" style="margin-bottom:1rem;">🧪 Passer un test</div>
+  <div class="tests-grid">
+    <a href="listening.html" class="test-card">
+      <div class="test-card-icon">🎧</div>
+      <div class="test-card-name">Listening</div>
+      <div class="test-card-desc">2 tests disponibles · 40 questions · Audio MP3 · Correction automatique</div>
+      <div class="test-card-meta">
+        <span class="badge badge-blue">Test 01 + 02</span>
+        <span class="test-card-link">Commencer →</span>
+      </div>
+    </a>
+    <a href="writing.html" class="test-card">
+      <div class="test-card-icon">✍️</div>
+      <div class="test-card-name">Writing</div>
+      <div class="test-card-desc">2 tests · Graphique + Essay · Chronomètre · Compteur de mots</div>
+      <div class="test-card-meta">
+        <span class="badge badge-orange">Priorité #1</span>
+        <span class="test-card-link">Commencer →</span>
+      </div>
+    </a>
+    <a href="speaking.html" class="test-card">
+      <div class="test-card-icon">🎙️</div>
+      <div class="test-card-name">Speaking</div>
+      <div class="test-card-desc">2 tests · Simulation complète sur claude.ai · Part 1 + 2 + 3</div>
+      <div class="test-card-meta">
+        <span class="badge badge-blue">Via claude.ai</span>
+        <span class="test-card-link">Préparer →</span>
+      </div>
+    </a>
+    <div class="test-card" style="opacity:0.5;cursor:default;border-style:dashed;">
+      <div class="test-card-icon">📖</div>
+      <div class="test-card-name">Reading</div>
+      <div class="test-card-desc">Utiliser Cambridge IELTS 18 Academic · Score actuel : 7.0</div>
+      <div class="test-card-meta">
+        <span class="badge badge-green">7.0 atteint</span>
+        <span style="font-size:0.8rem;color:#9BA5B4;">Cambridge recommandé</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSEILS -->
+  <div class="card">
+    <div class="card-title">🎯 Priorités juillet 2026</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">✍️</div>
+        <div class="tip-title">Writing — Priorité #1</div>
+        <div class="tip-text">Task 1 : overview en 2e phrase, 0 opinion, 0 calcul inventé.<br>Task 2 : 250+ mots minimum, 1 paragraphe par point de vue.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🎧</div>
+        <div class="tip-title">Listening S4 — Priorité #2</div>
+        <div class="tip-text">Mémoriser le vocabulaire CLT et Behavioural Economics. En Notes Completion : écrire les mots EXACTS, ne pas paraphraser.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🎙️</div>
+        <div class="tip-title">Speaking GRA — Priorité #3</div>
+        <div class="tip-text">Réviser make/do, present perfect vs past simple, accords pluriels. FC déjà à 7.0 — ne pas perdre cette force.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📖</div>
+        <div class="tip-title">Reading — Maintenir 7.0</div>
+        <div class="tip-text">Confirmer le score sur un Cambridge 18 Academic. 32/40 = Band 7.0 — 2 lectures/semaine pour maintenir.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script>
+  // Update hero with localStorage scores
+  const sc = getAllScores();
+  const count = Object.keys(sc).length;
+  if (count > 0) document.getElementById('hero-tests').textContent = count;
+</script>
+</body>
+</html>
